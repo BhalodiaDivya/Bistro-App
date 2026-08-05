@@ -25,7 +25,7 @@ const Offers = () => {
                            <p className={`${kaushan.className} text-lg md:text-xl lg:text-2xl xl:text-3xl`}>Lunch Deal - $9.99</p>
                        </div>
                        <div className="z-1 absolute top-20 right-3 ">
-                           <Button className={`bg-primary rounded-full px-3 h-9 ml-4 font-medium`}>Book your table</Button>
+                           <Button className={`text-base cursor-pointer bg-primary rounded-full px-3 h-9 ml-4 font-medium`}>Book your table</Button>
                        </div>
                    </div>
                    <div className="relative col-span-2 overflow-hidden">
@@ -34,7 +34,7 @@ const Offers = () => {
                            <p className={`${kaushan.className} text-lg md:text-xl lg:text-2xl xl:text-3xl`}>BOGO Special</p>
                        </div>
                        <div className="z-1 absolute bottom-5 left-4 ">
-                           <Button className={`bg-primary rounded-full px-3 h-9 ml-4 font-medium`}>Claim Offer</Button>
+                           <Button className={`text-base cursor-pointer bg-primary rounded-full px-3 h-9 ml-4 font-medium`}>Claim Offer</Button>
                        </div>
                    </div>
                    <div className="relative col-span-2 max-h-60 overflow-hidden">
@@ -43,7 +43,7 @@ const Offers = () => {
                            <p className={`${kaushan.className} text-lg md:text-xl lg:text-2xl xl:text-3xl`}>Family Meal – $29.99</p>
                        </div>
                        <div className="z-1 absolute top-20 right-12 ">
-                           <Button className={`bg-primary rounded-full px-3 h-9 ml-4 font-medium`}>Book your table</Button>
+                           <Button className={`text-base cursor-pointer bg-primary rounded-full px-3 h-9 ml-4 font-medium`}>Book your table</Button>
                        </div>
                    </div>
                </div>

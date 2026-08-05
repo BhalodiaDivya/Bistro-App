@@ -18,11 +18,11 @@ const About = () => {
                     <p className="text-xl text-muted-foreground mb-3">
                         At Restaurant, every dish tells a story. With years of dedication and a passion for fine dining, we &apos; ve transformed the art of cooking into an unforgettable experience
                     </p>
-                    <Button className="group rounded-full p-4 h-10">
+                    <Button className="text-base cursor-pointer group rounded-full p-4 h-10">
                       Order Now <ArrowRight className="transition-transform duration-300 group-hover:translate-x-1" />
                     </Button>
                 </div>
-                <div className="relative w-full px-4">
+                <div className="relative w-full">
                     <Image src="/images/about-us.webp" alt="About Us" width={700} height={700} className="w-full h-full object-cover"/>
                     <div className="lg:absolute grid gap-10 border sm:max-lg:grid-cols-2 lg:-translate-x-1/2 lg:w-3/4 -bottom-25 bg-background left-1/2 p-8 px-10 grid-cols-4 max-sm:grid-cols-1">
                         <div className="flex flex-col items-center justify-center text-center gap-2.5">

@@ -16,7 +16,7 @@ const MenuCard = ({menu}: MenuCardProps) => {
       <CardContent className="space-y-2 px-6 py-5">
         <h3 className=" text-start text-xl font-semibold">{menu.title}</h3>
         <p className="text-base text-start text-muted-foreground">{menu.description} </p>
-        <Button className="flex group rounded-full bg-primary/10 text-primary hover:bg-primary/20 p-4 h-10">
+        <Button className="text-base cursor-pointer flex group rounded-full bg-primary/10 text-primary hover:bg-primary/20 p-4 h-10">
           Full menu <ArrowRight className="transition-transform duration-300 group-hover:translate-x-1"/>
         </Button>
       </CardContent>

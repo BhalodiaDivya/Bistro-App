@@ -47,7 +47,7 @@ const ContactUs = () => {
                   return (
                     <Card
                       key={item.id}
-                      className="flex h-full flex-col items-center gap-6 border bg-background transition-all duration-300 hover:border-primary rounded-none"
+                      className="flex h-full flex-col items-center gap-6 border bg-background transition-all duration-300 hover:border-primary"
                     >
                       <Avatar className="flex items-center justify-center p-2">
                         <Icon size={24} />

@@ -1,21 +1,50 @@
 "use client";
-import React from "react";
-import type { NavLink } from "../types/header";
+import { useEffect } from "react";
+import type { NavLink } from "@/types/header";
 import { Button } from "@/components/ui/button";
 import ThemeToggle from "@/components/theme-toggle";
 import { Menu } from "lucide-react";
 import { useState } from "react";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuGroup,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu"
+import Link from "next/link";
 
 type NavbarProps = {
   navlinks: NavLink[];
 };
 
 const Header = ({ navlinks }: NavbarProps) => {
-  const [activeLink, setActiveLink] = useState("#home");
+  const [activeSection, setActiveSection] = useState("#home");
+
+  useEffect(() => {
+    const sections = document.querySelectorAll("section[id]");
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            setActiveSection(`#${entry.target.id}`);
+          }
+        });
+      },
+      {
+        threshold: 0,
+      },
+    );
+
+    sections.forEach((section) => observer.observe(section));
+
+    return () => observer.disconnect();
+  }, []);
 
   return (
-    <header className="border-b z-2 bg-background sticky top-0 flex items-center mb-10">
-      <div className="max-w-7xl w-full mx-auto flex justify-between items-center gap-6 px-6 sm:px-6 py-4">
+    <header className="border-b z-2 bg-background sticky top-0 h-16 flex items-center mb-10">
+      <div className="max-w-7xl w-full mx-auto flex justify-between items-center gap-6 px-4 sm:px-6 lg:px-8 py-4">
         <div className="flex items-center gap-3">
           <svg
             xmlns="http://www.w3.org/2000/svg"
@@ -45,10 +74,9 @@ const Header = ({ navlinks }: NavbarProps) => {
             <a
               key={navlink.id}
               href={navlink.path}
-              onClick={() => setActiveLink(navlink.path)}
-              className={`rounded-full px-3 py-1.5 duration-200
+              className={`rounded-full px-3 py-1.5 transition-all duration-200 text-base 
                           ${
-                            activeLink === navlink.path
+                            activeSection === navlink.path
                               ? "bg-muted text-primary"
                               : "text-muted-foreground hover:bg-muted hover:text-primary"
                           }
@@ -62,17 +90,37 @@ const Header = ({ navlinks }: NavbarProps) => {
         <div className="flex items-center">
           <ThemeToggle />
           <Button
-            className={`bg-primary rounded-full px-3 py-1.5 h-9 ml-4 font-semibold`}
+            className={`text-sm md:text-base cursor-pointer bg-primary rounded-full px-3 h-9 ml-4 font-medium`}
           >
-            Book Table
+            Book table
           </Button>
-          <Button
-            variant="outline"
-            size="icon"
-            className=" h-10 w-10 rounded-full border transition-all duration-300 hover:scale-105 hover:bg-accent lg:hidden ml-3"
-          >
-            <Menu />
-          </Button>
+           <DropdownMenu>
+            <DropdownMenuTrigger render={
+              <Button variant="ghost" size="icon" className="h-9 w-9 ml-3 cursor-pointer border border-muted rounded-2xl transition-all duration-300 hover:scale-105 hover:bg-accent flex justify-center items-center lg:hidden">
+                <Menu/>
+              </Button>} />
+            <DropdownMenuContent align="end" className="p-2 min-w-48 rounded-2xl shadow-none">
+              <DropdownMenuGroup>
+                {
+                  navlinks.map((navlink) => (
+                    <DropdownMenuItem
+                      key={navlink.id}
+                      onClick={() => {
+                          document
+                          .querySelector("#about")
+                          ?.scrollIntoView({ behavior: "smooth" });
+                      }}
+                      className="text-sm hover:bg-primary/10 hover:text-primary! focus:text-primary focus:bg-primary/10 rounded-2xl cursor-pointer px-3 py-2 font-medium"
+                    >
+                      <Link className="text-foreground hover:text-primary" href={navlink.path}>
+                        {navlink.name}
+                      </Link>
+                    </DropdownMenuItem>
+                  ))
+                }
+              </DropdownMenuGroup>
+            </DropdownMenuContent>
+          </DropdownMenu>
         </div>
       </div>
     </header>

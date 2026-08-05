@@ -1,4 +1,5 @@
 import { FooterIcons, FooterLink } from "@/types/footer";
+import { Separator } from "./ui/separator";
 
 type FooterProps = {
   footerlinks: FooterLink[];
@@ -7,8 +8,8 @@ type FooterProps = {
 
 const Footer = ({ footerlinks, footericons }: FooterProps) => {
   return (
-    <footer className="py-4 z-1 bg-muted flex items-center">
-      <div className="max-w-7xl w-full mx-auto px-6 flex max-sm:flex-col justify-between items-center gap-3">
+    <footer className="py-4 z-1 bg-muted flex flex-col items-center">
+      <div className="max-w-7xl w-full mx-auto px-6 flex max-sm:flex-col justify-between items-center gap-3 py-4">
         <div className="flex items-center gap-3">
           <svg
             xmlns="http://www.w3.org/2000/svg"
@@ -58,6 +59,10 @@ const Footer = ({ footerlinks, footericons }: FooterProps) => {
             );
           })}
         </div>
+      </div>
+      <Separator/>
+      <div className="py-8 flex justify-center">
+          <p>©2026 Bistro, Made with ❤️ for better web.</p>
       </div>
     </footer>
   );

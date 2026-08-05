@@ -1,6 +1,6 @@
 "use client";
 
-import { Moon, Sun } from "lucide-react";
+import { Moon, MoonStar, Sun } from "lucide-react";
 import { useTheme } from "next-themes";
 
 import { Button } from "@/components/ui/button";
@@ -16,7 +16,8 @@ export default function ThemeToggle() {
         setTheme(resolvedTheme === "dark" ? "light" : "dark")
       }
       className="
-    h-10 w-10
+    h-9 w-9
+    cursor-pointer
     rounded-full
     border
     transition-all
@@ -28,7 +29,7 @@ export default function ThemeToggle() {
       {resolvedTheme === "dark" ? (
         <Sun className="h-5 w-5" />
       ) : (
-        <Moon className="h-5 w-5" />
+        <MoonStar className="h-5 w-5" />
       )}
     </Button>
   );

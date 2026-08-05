@@ -10,7 +10,6 @@ import Offers from "@/components/Offers";
 import Footer from "@/components/Footer";
 import { footericons, footerlinks } from "@/data/footer";
 
-
 export default function Home() {
   return (
     <>

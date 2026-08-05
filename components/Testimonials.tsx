@@ -81,8 +81,8 @@ const Testimonials = () => {
               </CarouselItem>
             ))}
           </CarouselContent>
-          <CarouselPrevious className="max-lg:hidden"/>
-          <CarouselNext className="max-lg:hidden" />
+          <CarouselPrevious className="max-lg:hidden cursor-pointer rounded-full hover:bg-primary hover:text-muted"/>
+          <CarouselNext className="max-lg:hidden cursor-pointer rounded-full hover:bg-primary hover:text-muted"/>
         </Carousel>
       </div>
     </section>
